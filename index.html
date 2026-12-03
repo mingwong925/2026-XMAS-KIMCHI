@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101616">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <title>KIMCHI 的零食任務</title>
+    <link rel="stylesheet" href="./style.css">
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+        }
+      }
+    </script>
+    <script type="module" src="./game.js"></script>
+  </head>
+  <body>
+    <main id="game">
+      <canvas id="view" aria-label="駕車幫 KIMCHI 收集零食"></canvas>
+
+      <header class="topbar">
+        <button id="musicButton" class="icon-button" aria-label="背景音樂" aria-pressed="true" title="背景音樂"></button>
+        <button id="pauseButton" class="icon-button" aria-label="暫停遊戲" title="暫停 / 繼續"></button>
+      </header>
+      <audio id="bgm" src="./assets/rice_bgm.mp3" preload="none" loop></audio>
+      <audio id="driftSfx" src="./assets/car-skid.m4a" preload="auto" loop></audio>
+      <audio id="pickupSfx" src="./assets/bling.m4a" preload="auto"></audio>
+
+      <section class="hud" aria-live="polite">
+        <div class="stat timer-stat">
+          <span class="label">時間</span>
+          <strong id="timeValue">00:00.000</strong>
+        </div>
+        <div class="stat coin-stat">
+          <span class="label">零食</span>
+          <strong><span id="coinValue">0</span><small> / <span id="coinTotal">0</span></small></strong>
+        </div>
+        <div class="status-line" id="statusLine">載入辦公室賽道中…</div>
+      </section>
+
+      <div class="loading" id="loading">
+        <div class="loader"></div>
+        <strong id="loadingText">載入賽道 0%</strong>
+        <span>首次載入需下載場景模型</span>
+      </div>
+
+      <section class="overlay" id="overlay">
+        <div class="dialog">
+          <h1 id="dialogTitle">KIMCHI 肚餓喇！<br><em>一齊搵零食。</em></h1>
+          <p id="dialogCopy">揸車幫貓貓 KIMCHI 收齊 10 份零食。越快收齊，分數越高！</p>
+          <div class="controls">
+            <span><kbd>W</kbd><kbd>↑</kbd> 加速</span>
+            <span><kbd>S</kbd><kbd>↓</kbd> 煞車 / 倒車</span>
+            <span><kbd>A</kbd><kbd>D</kbd> 轉向</span>
+            <span><kbd>SPACE</kbd> 飄移</span>
+          </div>
+          <p class="touch-tip">左手按 ▲ 加速、▼ 煞車或倒車。按住「漂移」亦會前進，配合右手 ◀ ▶ 轉向即可漂移。</p>
+          <div class="screen-options">
+            <button type="button" id="fullscreenButton" hidden>全螢幕</button>
+            <span id="screenHint" role="status"></span>
+          </div>
+          <button class="primary-button" id="startButton" disabled>載入中…</button>
+          <span class="small-note" id="bestTime">最佳總時間 —</span>
+        </div>
+      </section>
+
+      <div class="toast" id="toast"></div>
+
+      <div class="touch-controls" role="group" aria-label="駕駛控制">
+        <div class="touch-pedals">
+          <button data-key="DriftPedal" aria-label="漂移加速"></button>
+          <button data-key="ArrowUp" aria-label="加速"></button>
+          <button data-key="ArrowDown" aria-label="煞車"></button>
+        </div>
+        <div class="touch-steer">
+          <button data-key="ArrowLeft" aria-label="左轉"></button>
+          <button data-key="ArrowRight" aria-label="右轉"></button>
+        </div>
+      </div>
+
+    </main>
+  </body>
+</html>
