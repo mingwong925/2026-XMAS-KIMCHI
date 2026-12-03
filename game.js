@@ -1,5 +1,4 @@
 import * as THREE from 'three';
-import { FBXLoader } from 'three/addons/loaders/FBXLoader.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
 const canvas = document.querySelector('#view');
@@ -209,20 +208,11 @@ function prepareCarModel(model) {
     }
     if (/(wheel|tire|tyre)/i.test(object.name)) wheelMeshes.push(object);
   });
-  const textureLoader = new THREE.TextureLoader();
-  const customCarMap = textureLoader.load('./assets/texture_pbr_20260108_3-tiny.jpg');
-  customCarMap.colorSpace = THREE.SRGBColorSpace;
-  customCarMap.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
   for (const material of materials) {
     material.emissive?.setHex(0);
     material.color?.multiplyScalar(1.25);
     if (material.map) {
-      customCarMap.flipY = material.map.flipY;
-      customCarMap.wrapS = material.map.wrapS;
-      customCarMap.wrapT = material.map.wrapT;
-      material.map.dispose();
-      material.map = customCarMap;
-      material.needsUpdate = true;
+      material.map.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
       material.onBeforeCompile = (shader) => {
         shader.fragmentShader = shader.fragmentShader.replace('#include <map_fragment>', `
           #include <map_fragment>
@@ -1120,20 +1110,19 @@ trackLoader.load(
   }
 );
 
-const carLoader = new FBXLoader();
-carLoader.load(
-  './assets/CAR.fbx',
-  (model) => {
+trackLoader.load(
+  './assets/car.glb',
+  (gltf) => {
     try {
-      prepareCarModel(model);
+      prepareCarModel(gltf.scene);
       carReady = true;
       updateLoadingState();
     } catch (error) {
-      showAssetLoadError('賽車模型載入失敗', '請確認 assets/CAR.fbx 是有效且包含車輛網格的 FBX 檔案。', error);
+      showAssetLoadError('賽車模型載入失敗', '請確認 assets/car.glb 是有效且包含車輛網格的 GLB 檔案。', error);
     }
   },
   undefined,
-  (error) => showAssetLoadError('賽車模型載入失敗', '請確認 assets/CAR.fbx 存在，並以本機伺服器開啟遊戲。', error)
+  (error) => showAssetLoadError('賽車模型載入失敗', '請確認 assets/car.glb 存在，並以本機伺服器開啟遊戲。', error)
 );
 
 renderer.setAnimationLoop(animate);

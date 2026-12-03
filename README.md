@@ -12,7 +12,7 @@ From this folder, run:
 python3 -m http.server 8000
 ```
 
-Then open <http://localhost:8000>. The game downloads Three.js from jsDelivr and loads the office (`assets/office-track-edited.glb`), kart (`assets/CAR.fbx`) and golden-brown taiyaki (`assets/taiyaki.glb`). The ten pickups share one model exported from `../fish.fbx`.
+Then open <http://localhost:8000>. The game downloads Three.js from jsDelivr and loads the office (`assets/office-track-edited.glb`), kart (`assets/car.glb`) and golden-brown taiyaki (`assets/taiyaki.glb`). The ten pickups share one model exported from `../fish.fbx`.
 
 ## Controls
 
