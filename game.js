@@ -160,6 +160,18 @@ const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const touchDrive = window.matchMedia('(pointer: coarse)');
 let collectedCoins = 0;
 
+let kimchiMixer = null;
+let kimchiActions = {};
+let activeKimchiAction = null;
+
+function setKimchiAnimation(name) {
+  const next = kimchiActions[name];
+  if (!next || next === activeKimchiAction) return;
+  next.reset().play();
+  if (activeKimchiAction) activeKimchiAction.crossFadeTo(next, 0.35, false);
+  activeKimchiAction = next;
+}
+
 const keyState = new Set();
 const clock = new THREE.Clock();
 const colliders = [];
@@ -180,6 +192,33 @@ const smokeMaterial = new THREE.MeshBasicMaterial({ color: '#d8e0de', transparen
 const sparkMaterial = new THREE.MeshBasicMaterial({ color: '#ffb84d', transparent: true, opacity: 0.95, depthWrite: false });
 
 world.add(car);
+
+function makeContactShadow(width, depth, opacity = 0.42) {
+  const size = 128;
+  const c = document.createElement('canvas');
+  c.width = c.height = size;
+  const ctx = c.getContext('2d');
+  const g = ctx.createRadialGradient(size / 2, size / 2, size * 0.08, size / 2, size / 2, size * 0.48);
+  g.addColorStop(0, `rgba(12, 18, 28, ${opacity})`);
+  g.addColorStop(0.55, `rgba(12, 18, 28, ${opacity * 0.55})`);
+  g.addColorStop(1, 'rgba(12, 18, 28, 0)');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, size, size);
+  const map = new THREE.CanvasTexture(c);
+  const mesh = new THREE.Mesh(
+    new THREE.PlaneGeometry(width, depth),
+    new THREE.MeshBasicMaterial({
+      map,
+      transparent: true,
+      depthWrite: false,
+      polygonOffset: true,
+      polygonOffsetFactor: -2,
+    })
+  );
+  mesh.rotation.x = -Math.PI / 2;
+  mesh.renderOrder = 2;
+  return mesh;
+}
 
 function prepareCarModel(model) {
   model.rotation.y = Math.PI;
@@ -224,6 +263,9 @@ function prepareCarModel(model) {
   }
 
   car.add(model);
+  const carShadow = makeContactShadow(CAR_HALF_WIDTH * 2.55, CAR_HALF_LENGTH * 2.4, 0.48);
+  carShadow.position.y = 0.004;
+  car.add(carShadow);
 }
 
 function makeRibbon() {
@@ -697,6 +739,7 @@ function resetRace() {
   finished = false;
   timeValue.textContent = formatTime(0);
   statusLine.textContent = '準備好起跑';
+  setKimchiAnimation('WaveFlag');
 }
 
 function startRace() {
@@ -759,6 +802,7 @@ function finishRace() {
   overlay.classList.remove('hidden');
   statusLine.textContent = '零食任務完成';
   showToast('零食收齊！');
+  setKimchiAnimation('Dance');
 }
 
 function updateCamera() {
@@ -1005,6 +1049,7 @@ function animate() {
   }
   updateCoins(delta);
   updateDriftEffects(delta);
+  if (kimchiMixer && !paused) kimchiMixer.update(delta);
   updateCamera();
   if (toastTimer > 0) {
     toastTimer -= delta;
@@ -1083,6 +1128,46 @@ trackLoader.load('./assets/taiyaki.glb', ({ scene }) => {
   makeCoins(scene);
   updateLoadingState();
 }, undefined, (error) => showAssetLoadError('零食載入失敗', '請重新載入零食模型。', error));
+
+trackLoader.load('./assets/kimchi.glb', (gltf) => {
+  const kimchi = gltf.scene;
+  kimchi.scale.setScalar(1.4 / 1.111);
+  kimchi.position.set(-1.7, 0.04, 5.55);
+  kimchi.lookAt(4.0, 0.04, 5.55);
+  const materials = new Set();
+  kimchi.traverse((o) => {
+    if (!o.isMesh) return;
+    o.frustumCulled = false;
+    o.castShadow = true;
+    o.receiveShadow = true;
+    for (const m of Array.isArray(o.material) ? o.material : [o.material]) {
+      materials.add(m);
+    }
+  });
+  for (const m of materials) {
+    if (m.map || m.name === 'KIMCHI_Eyelid_Mat') {
+      m.color?.multiplyScalar(1.48);
+      if (m.emissive) {
+        m.emissive.set('#3d2c1e');
+        m.emissiveIntensity = 0.35;
+      }
+      if ('roughness' in m) m.roughness = Math.max(0.65, m.roughness);
+    }
+  }
+  world.add(kimchi);
+  const kimchiShadow = makeContactShadow(0.95, 0.88, 0.44);
+  kimchiShadow.position.set(-1.7, 0.046, 5.55);
+  world.add(kimchiShadow);
+  addCollider(new THREE.Box3(
+    new THREE.Vector3(-2.15, 0, 5.15),
+    new THREE.Vector3(-1.25, 1.5, 5.95)
+  ));
+  kimchiMixer = new THREE.AnimationMixer(kimchi);
+  for (const clip of gltf.animations) {
+    kimchiActions[clip.name] = kimchiMixer.clipAction(clip);
+  }
+  setKimchiAnimation('WaveFlag');
+}, undefined, (error) => console.warn('KIMCHI 模型載入失敗', error));
 
 trackLoader.load(
   './assets/office-track-edited.glb',

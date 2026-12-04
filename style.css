@@ -204,7 +204,7 @@ kbd {
 .toast.visible { opacity: 1; transform: translate(-50%, 0); }
 
 .touch-controls {
-  --arrow-size: clamp(44px, 15vw, 58px);
+  --arrow-size: clamp(58px, 18vw, 84px);
   position: absolute;
   z-index: 3;
   left: max(16px, env(safe-area-inset-left));
@@ -215,9 +215,9 @@ kbd {
   justify-content: space-between;
   pointer-events: none;
 }
-.touch-pedals { display: grid; grid-template-columns: repeat(2, var(--arrow-size)); gap: 9px; }
-.touch-steer { display: flex; gap: 9px; }
-.touch-pedals [data-key="DriftPedal"] { grid-column: 1 / -1; width: 100%; }
+.touch-pedals { display: grid; grid-template-columns: repeat(2, var(--arrow-size)); gap: 12px; }
+.touch-steer { display: flex; gap: 12px; }
+.touch-pedals [data-key="DriftPedal"] { grid-column: 1 / -1; width: 100%; height: calc(var(--arrow-size) * 0.88); }
 .touch-controls button {
   width: var(--arrow-size);
   height: var(--arrow-size);
