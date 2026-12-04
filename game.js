@@ -1146,19 +1146,19 @@ trackLoader.load('./assets/kimchi.glb', (gltf) => {
   });
   for (const m of materials) {
     if (m.map || m.name === 'KIMCHI_Eyelid_Mat') {
-      m.color?.multiplyScalar(1.32);
+      m.color?.multiplyScalar(1.38);
       if (m.emissive) {
-        m.emissive.set('#5c4e42');
-        m.emissiveIntensity = 0.28;
+        m.emissive.set('#47392c');
+        m.emissiveIntensity = 0.20;
       }
-      if ('roughness' in m) m.roughness = Math.max(0.7, m.roughness);
+      if ('roughness' in m) m.roughness = Math.max(0.68, m.roughness);
       if (m.map) {
         m.onBeforeCompile = (shader) => {
           shader.fragmentShader = shader.fragmentShader.replace('#include <map_fragment>', `
             #include <map_fragment>
             float catLuma = dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722));
-            diffuseColor.rgb = mix(vec3(catLuma), diffuseColor.rgb, 0.82);
-            diffuseColor.rgb = mix(diffuseColor.rgb, vec3(1.0), 0.14);
+            diffuseColor.rgb = mix(vec3(catLuma), diffuseColor.rgb, 0.93);
+            diffuseColor.rgb = mix(diffuseColor.rgb, vec3(1.0), 0.05);
           `);
         };
       }
