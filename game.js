@@ -217,6 +217,7 @@ function updateCameraOcclusion(delta) {
   const side = new THREE.Vector3(Math.cos(yaw), 0, -Math.sin(yaw)).multiplyScalar(CAR_HALF_WIDTH * 1.15);
   const targets = [
     new THREE.Vector3(car.position.x, carY, car.position.z),
+    new THREE.Vector3(car.position.x, car.position.y + 0.24, car.position.z),
     new THREE.Vector3(car.position.x + side.x, carY, car.position.z + side.z),
     new THREE.Vector3(car.position.x - side.x, carY, car.position.z - side.z),
   ];
@@ -725,7 +726,7 @@ function buildColliders(root) {
       });
     } else if (!isWall && !hasAncestorName(object, OCCLUDER_SKIP_NAMES) &&
         bounds.max.y > 0.14 && bounds.min.y < 1.85 &&
-        height > 0.04 && width < 8 && depth < 8) {
+        height > 0.002 && width < 8 && depth < 8) {
       addCameraOccluder(object, bounds);
     }
     if (bounds.max.y < carBase || bounds.min.y > carTop) return;
