@@ -1131,7 +1131,7 @@ trackLoader.load('./assets/taiyaki.glb', ({ scene }) => {
 
 trackLoader.load('./assets/kimchi.glb', (gltf) => {
   const kimchi = gltf.scene;
-  kimchi.scale.setScalar(1.4 / 1.111);
+  kimchi.scale.setScalar(1.2 / 1.107);
   kimchi.position.set(-1.7, 0.04, 5.55);
   kimchi.lookAt(4.0, 0.04, 5.55);
   const materials = new Set();
@@ -1155,12 +1155,12 @@ trackLoader.load('./assets/kimchi.glb', (gltf) => {
     }
   }
   world.add(kimchi);
-  const kimchiShadow = makeContactShadow(0.95, 0.88, 0.44);
+  const kimchiShadow = makeContactShadow(0.82, 0.76, 0.44);
   kimchiShadow.position.set(-1.7, 0.046, 5.55);
   world.add(kimchiShadow);
   addCollider(new THREE.Box3(
-    new THREE.Vector3(-2.15, 0, 5.15),
-    new THREE.Vector3(-1.25, 1.5, 5.95)
+    new THREE.Vector3(-2.08, 0, 5.22),
+    new THREE.Vector3(-1.32, 1.3, 5.88)
   ));
   kimchiMixer = new THREE.AnimationMixer(kimchi);
   for (const clip of gltf.animations) {
