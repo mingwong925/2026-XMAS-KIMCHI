@@ -177,10 +177,99 @@ const clock = new THREE.Clock();
 const colliders = [];
 const cameraBlockers = [];
 const colliderGrid = new Map();
+const occluderGrid = new Map();
+const fadedOccluders = new Map();
 const CELL_SIZE = 2.5;
 const cameraRay = new THREE.Ray();
 const cameraRayPoint = new THREE.Vector3();
 const cameraBlockerBounds = new THREE.Box3();
+const OCCLUDER_SKIP_NAMES = ['floor', 'carpet', 'ceiling'];
+
+function addCameraOccluder(mesh, box3) {
+  const expanded = box3.clone().expandByScalar(0.06);
+  const entry = { mesh, box: expanded };
+  const minCellX = Math.floor(expanded.min.x / CELL_SIZE);
+  const maxCellX = Math.floor(expanded.max.x / CELL_SIZE);
+  const minCellZ = Math.floor(expanded.min.z / CELL_SIZE);
+  const maxCellZ = Math.floor(expanded.max.z / CELL_SIZE);
+  for (let x = minCellX; x <= maxCellX; x++) {
+    for (let z = minCellZ; z <= maxCellZ; z++) {
+      const key = `${x},${z}`;
+      if (!occluderGrid.has(key)) occluderGrid.set(key, []);
+      occluderGrid.get(key).push(entry);
+    }
+  }
+}
+
+function makeFadeMaterial(material) {
+  const clone = material.clone();
+  clone.transparent = true;
+  clone.depthWrite = false;
+  clone.opacity = 1;
+  return clone;
+}
+
+function updateCameraOcclusion(delta) {
+  if (!trackReady || !carReady) return;
+  const hitMeshes = new Set();
+  const camPos = camera.position;
+  const carY = car.position.y + 0.12;
+  const side = new THREE.Vector3(Math.cos(yaw), 0, -Math.sin(yaw)).multiplyScalar(CAR_HALF_WIDTH * 1.15);
+  const targets = [
+    new THREE.Vector3(car.position.x, carY, car.position.z),
+    new THREE.Vector3(car.position.x + side.x, carY, car.position.z + side.z),
+    new THREE.Vector3(car.position.x - side.x, carY, car.position.z - side.z),
+  ];
+
+  const minCellX = Math.floor(Math.min(camPos.x, car.position.x) / CELL_SIZE) - 1;
+  const maxCellX = Math.floor(Math.max(camPos.x, car.position.x) / CELL_SIZE) + 1;
+  const minCellZ = Math.floor(Math.min(camPos.z, car.position.z) / CELL_SIZE) - 1;
+  const maxCellZ = Math.floor(Math.max(camPos.z, car.position.z) / CELL_SIZE) + 1;
+
+  const candidates = new Set();
+  for (let x = minCellX; x <= maxCellX; x++) {
+    for (let z = minCellZ; z <= maxCellZ; z++) {
+      const cell = occluderGrid.get(`${x},${z}`);
+      if (cell) for (const item of cell) candidates.add(item);
+    }
+  }
+
+  for (const target of targets) {
+    const dir = target.clone().sub(camPos);
+    const dist = dir.length();
+    if (dist < 0.15) continue;
+    cameraRay.set(camPos, dir.divideScalar(dist));
+    for (const item of candidates) {
+      if (hitMeshes.has(item.mesh) || !item.mesh.visible) continue;
+      const hit = cameraRay.intersectBox(item.box, cameraRayPoint);
+      if (hit && camPos.distanceTo(hit) < dist - 0.1) {
+        hitMeshes.add(item.mesh);
+      }
+    }
+  }
+
+  for (const mesh of hitMeshes) {
+    if (!fadedOccluders.has(mesh)) {
+      const original = mesh.material;
+      const fade = Array.isArray(original) ? original.map(makeFadeMaterial) : makeFadeMaterial(original);
+      mesh.material = fade;
+      fadedOccluders.set(mesh, { original, fade, opacity: 1 });
+    }
+  }
+
+  for (const [mesh, entry] of fadedOccluders) {
+    const targetOpacity = hitMeshes.has(mesh) ? 0.22 : 1;
+    entry.opacity = THREE.MathUtils.damp(entry.opacity, targetOpacity, 14, delta);
+    const mats = Array.isArray(entry.fade) ? entry.fade : [entry.fade];
+    if (!hitMeshes.has(mesh) && entry.opacity >= 0.985) {
+      mesh.material = entry.original;
+      for (const m of mats) m.dispose();
+      fadedOccluders.delete(mesh);
+    } else {
+      for (const m of mats) m.opacity = entry.opacity;
+    }
+  }
+}
 
 const car = new THREE.Group();
 const wheelMeshes = [];
@@ -482,6 +571,9 @@ function placeChristmasDisplays() {
     }
     display.updateMatrixWorld(true);
     addCollider(new THREE.Box3().setFromObject(plinth));
+    display.traverse((o) => {
+      if (o.isMesh) addCameraOccluder(o, new THREE.Box3().setFromObject(o));
+    });
   }
 }
 
@@ -631,6 +723,10 @@ function buildColliders(root) {
         minY: bounds.min.y, maxY: bounds.max.y,
         minZ: bounds.min.z, maxZ: bounds.max.z
       });
+    } else if (!isWall && !hasAncestorName(object, OCCLUDER_SKIP_NAMES) &&
+        bounds.max.y > 0.14 && bounds.min.y < 1.85 &&
+        height > 0.04 && width < 8 && depth < 8) {
+      addCameraOccluder(object, bounds);
     }
     if (bounds.max.y < carBase || bounds.min.y > carTop) return;
     if (height < 0.08) return;
@@ -1051,6 +1147,7 @@ function animate() {
   updateDriftEffects(delta);
   if (kimchiMixer && !paused) kimchiMixer.update(delta);
   updateCamera();
+  updateCameraOcclusion(delta);
   if (toastTimer > 0) {
     toastTimer -= delta;
     if (toastTimer <= 0) toast.classList.remove('visible');
