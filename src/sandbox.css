@@ -13,7 +13,8 @@ body {
   overscroll-behavior: none;
   background: #0b1e4a;
   color: #f4f8ff;
-  font-family: "Fredoka", "Chiron GoRound TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+  --sb-font-round: "Fredoka", "Chiron GoRound TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+  font-family: var(--sb-font-round);
 }
 
 #app {
@@ -89,6 +90,7 @@ body {
   background: transparent;
   color: #dceaff;
   font: inherit;
+  font-family: var(--sb-font-round);
   cursor: pointer;
   white-space: nowrap;
   transition: background 120ms ease, color 120ms ease;
@@ -368,7 +370,7 @@ body {
   color: #3a1f00;
   background: linear-gradient(180deg, #ffe74c, #ffbe1a);
   box-shadow: 0 4px 0 #d98200, 0 8px 20px rgba(0, 0, 0, 0.24);
-  font: 900 16px/1.2 system-ui, sans-serif;
+  font: 900 16px/1.2 var(--sb-font-round);
   cursor: pointer;
   transition: transform 120ms ease, filter 120ms ease;
 }
@@ -429,7 +431,7 @@ body {
   padding: 5px 10px;
   background: transparent;
   color: #c8dfff;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: var(--sb-font-round);
   font-size: 12px;
   font-weight: 700;
   cursor: pointer;
@@ -473,7 +475,7 @@ body {
   border: 1.5px solid rgba(255, 255, 255, 0.28);
   background: rgba(255, 255, 255, 0.08);
   color: #edf4ff;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: var(--sb-font-round);
   font-size: 12px;
   font-weight: 700;
   cursor: pointer;
