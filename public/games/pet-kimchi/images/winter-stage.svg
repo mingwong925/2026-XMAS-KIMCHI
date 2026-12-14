@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" preserveAspectRatio="none">
+  <defs>
+    <pattern id="snow" width="91" height="103" patternUnits="userSpaceOnUse" fill="#eeffff">
+      <circle cx="13" cy="42" r="1.6"/><circle cx="68" cy="7" r="2.1" opacity=".6"/>
+      <circle cx="43" cy="88" r="1"/><circle cx="80" cy="66" r="1.4"/>
+      <path d="M30 11l1.5 5L36 18l-4.5 1L30 25l-1.5-6L24 18l4.5-2Z" fill="#ffe6a0"/>
+    </pattern>
+    <g id="pine">
+      <path fill="#0b6859" d="M0 0l23 42H13l20 33H20l24 38h-88l24-38h-13l20-33h-10Z"/>
+      <path fill="#e8fff9" d="M0 0l17 31-12-5-6 6-8-6-8 5Zm-13 42L-25 64l13-5 12 6 12-6 13 5-12-22 5 13-18 4-18-4Z"/>
+      <circle cy="46" r="4" fill="#fc5264"/><circle cx="-14" cy="82" r="4" fill="#ffd578"/>
+      <circle cx="18" cy="90" r="5" fill="#fc5264"/>
+    </g>
+    <g id="garland">
+      <path d="M0 0Q100 62 200 0" fill="none" stroke="#d9a461" stroke-width="2"/>
+      <g stroke="#fff5ce" stroke-width="2">
+        <circle cx="18" cy="14" r="6" fill="#fb435c"/>
+        <circle cx="56" cy="29" r="5" fill="#ffcf47"/>
+        <circle cx="100" cy="35" r="6" fill="#62f4cd"/>
+        <circle cx="144" cy="29" r="5" fill="#fb435c"/>
+        <circle cx="182" cy="14" r="6" fill="#ffcf47"/>
+      </g>
+    </g>
+  </defs>
+  <path fill="url(#snow)" d="M0 0h400v500H0z"/>
+  <use href="#garland"/><use href="#garland" x="200"/>
+  <use href="#pine" x="15" y="365"/><use href="#pine" x="385" y="365"/>
+  <path d="M0 455Q200 522 400 455V500H0Z" fill="#acdeda"/>
+  <path d="M0 481Q100 458 200 481T400 481V500H0Z" fill="#fff9e9"/>
+</svg>

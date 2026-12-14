@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 42" width="240" height="42">
+  <defs>
+    <g id="lamp">
+      <circle cy="10" r="12" fill="currentColor" opacity=".24"/>
+      <rect x="-4" y="-1" width="8" height="7" rx="2" fill="#173f37"/>
+      <ellipse cy="11" rx="6" ry="8" fill="currentColor" stroke="#fff2bd" stroke-width="1.6"/>
+      <ellipse cx="-2" cy="9" rx="1.4" ry="2.6" fill="white"/>
+    </g>
+  </defs>
+  <path d="M0 0Q120 37 240 0" stroke="#113f37" stroke-width="5" fill="none"/>
+  <path d="M0 0Q120 37 240 0" stroke="#ffd374" stroke-width="1" fill="none"/>
+  <use href="#lamp" transform="translate(24 6) rotate(12)" color="#ff3455"/>
+  <use href="#lamp" transform="translate(72 15) rotate(6)" color="#ffcb38"/>
+  <use href="#lamp" transform="translate(120 18)" color="#22dfac"/>
+  <use href="#lamp" transform="translate(168 15) rotate(-6)" color="#ff3455"/>
+  <use href="#lamp" transform="translate(216 6) rotate(-12)" color="#ffcb38"/>
+</svg>
