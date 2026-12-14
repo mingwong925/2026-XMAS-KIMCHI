@@ -200,6 +200,12 @@ body[data-minigame="can-dash"] #viewport {
   transition: opacity 0.25s ease, visibility 0.25s ease;
 }
 
+.cd-root[data-cd-phase="finished"] .cd-overlay {
+  transition: none;
+  backdrop-filter: none;
+  background: rgba(1, 18, 24, 0.55);
+}
+
 .cd-overlay.hidden {
   opacity: 0;
   visibility: hidden;
@@ -443,6 +449,35 @@ body[data-minigame="can-dash"] #viewport {
 .cd-toast.visible {
   opacity: 1;
   transform: translate(-50%, 0);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cd-toast > span {
+    display: block;
+    animation: cd-notice-pop 300ms ease-out both;
+  }
+
+  .cd-toast > [data-kind="pickup"] {
+    animation: cd-snack-rise 1s ease-out both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cd-toast { transition: opacity 0.15s ease; }
+}
+
+@keyframes cd-notice-pop {
+  0% { transform: scale(0.9); }
+  55% { transform: scale(1.04); }
+  100% { transform: scale(1); }
+}
+
+@keyframes cd-snack-rise {
+  0% { transform: translateY(10px) scale(0.65); }
+  18% { transform: translateY(-4px) scale(1.15); color: #ffdf76; }
+  32% { transform: translateY(-6px) scale(1); }
+  70% { transform: translateY(-14px); opacity: 1; }
+  100% { transform: translateY(-32px); opacity: 0; }
 }
 
 .cd-drift-meter {

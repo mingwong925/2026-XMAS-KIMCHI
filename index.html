@@ -1,41 +1,160 @@
 <!doctype html>
 <html lang="zh-Hant">
   <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <meta name="theme-color" content="#063b37">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#063b37" />
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
-    <link rel="icon" href="/favicon.svg">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>KIMCHI 聖誕遊戲派對</title>
-    <script type="module" src="/src/main.ts"></script>
   </head>
   <body>
-    <div id="app"></div>
+    <div id="app" aria-hidden="true"></div>
     <div id="minigame-overlay"></div>
-    <main class="sb-launcher">
+
+    <aside id="sandbox-bar" class="sb-bar" aria-label="Sandbox controls" hidden>
+      <button type="button" class="sb-bar-btn" data-sb-action="menu">← Menu</button>
+      <span class="sb-bar-sep" aria-hidden="true"></span>
+      <button type="button" class="sb-bar-btn" data-sb-switch="can-dash">Can Dash</button>
+      <button type="button" class="sb-bar-btn" data-sb-switch="pet-kimchi">Pet Kimchi</button>
+      <span class="sb-bar-sep" aria-hidden="true"></span>
+      <button type="button" class="sb-bar-btn" data-sb-action="toggle-touch" aria-pressed="false">
+        Touch UI
+      </button>
+      <button
+        type="button"
+        class="sb-bar-btn sb-bar-hide"
+        data-sb-action="hide-bar"
+        title="Hide bar for clean screenshots (use game Exit or browser Back to return)"
+        aria-label="Hide sandbox bar"
+      >
+        ×
+      </button>
+    </aside>
+
+    <main id="sandbox-launcher" class="sb-launcher">
       <div class="sb-shell">
         <header class="sb-header">
           <div class="sb-eyebrow">★ Christmas Arcade ★</div>
           <h1 class="sb-title">KIMCHI 聖誕遊戲派對</h1>
-          <p class="sb-subtitle">揀個遊戲，同 KIMCHI 一齊玩！</p>
+          <p class="sb-subtitle">
+            聖誕派對開始喇！揀個遊戲同 KIMCHI 一齊玩。
+          </p>
         </header>
-        <div class="sb-error" role="alert" hidden></div>
-        <section class="sb-grid" aria-label="遊戲選單">
+
+        <div id="sandbox-error" class="sb-error" role="alert" hidden></div>
+
+        <section class="sb-grid" aria-label="Mini-Games">
           <article class="sb-card" data-sb-card="can-dash">
-            <div class="sb-card-top"><span class="sb-badge sb-badge-3d">XMAS RALLY</span></div>
+            <div class="sb-card-top">
+              <span class="sb-badge sb-badge-3d">XMAS RALLY · 3D</span>
+              <kbd class="sb-kbd">1</kbd>
+            </div>
             <h2 class="sb-card-title">Can Dash <span>零食大衝刺</span></h2>
-            <p class="sb-card-desc">揸車跑一圈，越快衝線分數越高！每條魚仔另加 100 分。</p>
-            <button class="sb-launch-btn" id="can-dash">出發賽車</button>
+            <p class="sb-card-desc">
+              揸車跑一圈，越快衝線分數越高！每條魚仔另加 100 分。
+            </p>
+            <dl class="sb-paths">
+              <div>
+                <dt>Source</dt>
+                <dd><code>src/games/racing/</code></dd>
+              </div>
+              <div>
+                <dt>Assets</dt>
+                <dd><code>public/games/can-dash/</code></dd>
+              </div>
+            </dl>
+            <button type="button" id="can-dash" class="sb-launch-btn" data-sb-launch="can-dash">
+              出發賽車
+            </button>
           </article>
+
           <article class="sb-card" data-sb-card="pet-kimchi">
-            <div class="sb-card-top"><span class="sb-badge sb-badge-2d">XMAS MIX</span></div>
+            <div class="sb-card-top">
+              <span class="sb-badge sb-badge-2d">2D · Video &amp; Arcade</span>
+              <kbd class="sb-kbd">2</kbd>
+            </div>
             <h2 class="sb-card-title">Pet Kimchi <span>摸摸 KIMCHI</span></h2>
-            <p class="sb-card-desc">跟住金色箭嘴摸摸 KIMCHI！按錯可以重試，記得留意倒數。</p>
-            <button class="sb-launch-btn" id="pet-kimchi">摸摸 KIMCHI</button>
+            <p class="sb-card-desc">
+              跟住金色箭嘴摸摸 KIMCHI！按錯可以重試，記得留意倒數。
+            </p>
+            <dl class="sb-paths">
+              <div>
+                <dt>Source</dt>
+                <dd><code>src/games/pet-kimchi/</code></dd>
+              </div>
+              <div>
+                <dt>Assets</dt>
+                <dd><code>public/games/pet-kimchi/</code></dd>
+              </div>
+            </dl>
+            <button type="button" id="pet-kimchi" class="sb-launch-btn" data-sb-launch="pet-kimchi">
+              摸摸 KIMCHI
+            </button>
           </article>
         </section>
+
+        <section class="sb-panel sb-options" aria-label="Preview options">
+          <div class="sb-opt-group">
+            <span class="sb-opt-label">Touch UI</span>
+            <div class="sb-seg" role="group" aria-label="Touch UI preview mode">
+              <button type="button" class="sb-seg-btn" data-sb-touch="auto">Auto</button>
+              <button type="button" class="sb-seg-btn" data-sb-touch="on">Force Touch</button>
+              <button type="button" class="sb-seg-btn" data-sb-touch="off">Desktop</button>
+            </div>
+          </div>
+
+          <div class="sb-opt-group">
+            <span class="sb-opt-label">3D Quality</span>
+            <div class="sb-seg" role="group" aria-label="3D render quality">
+              <button type="button" class="sb-seg-btn" data-sb-quality="auto">Auto</button>
+              <button type="button" class="sb-seg-btn" data-sb-quality="high">High</button>
+              <button type="button" class="sb-seg-btn" data-sb-quality="low">Low</button>
+            </div>
+          </div>
+
+          <div class="sb-opt-group">
+            <span class="sb-opt-label">Perf HUD</span>
+            <div class="sb-seg" role="group" aria-label="Can Dash performance overlay">
+              <button type="button" class="sb-seg-btn" data-sb-perf="0">Off</button>
+              <button type="button" class="sb-seg-btn" data-sb-perf="1">FPS / Draws</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="sb-panel sb-scores" aria-label="Local run history">
+          <div class="sb-panel-head">
+            <div>
+              <h3 class="sb-panel-title">Local Score Log</h3>
+              <p class="sb-panel-note">
+                Simulates the main game's <code>context.submitScore()</code> pipeline in browser
+                storage.
+              </p>
+            </div>
+            <button type="button" class="sb-quiet-btn" id="sandbox-clear-scores">Clear</button>
+          </div>
+          <ol id="sandbox-score-list" class="sb-score-list"></ol>
+
+          <details class="sb-events-details">
+            <summary>
+              Emitted MiniGame Events (<span id="sandbox-event-count">0</span>)
+            </summary>
+            <ol id="sandbox-event-list" class="sb-event-list"></ol>
+          </details>
+        </section>
+
+        <footer class="sb-footer">
+          <span>
+            Direct links:
+            <a href="?game=can-dash"><code>?game=can-dash</code></a> ·
+            <a href="?game=pet-kimchi"><code>?game=pet-kimchi</code></a>
+          </span>
+          <span>Return <code>src/games/{racing,pet-kimchi}/</code> &amp; <code>public/games/</code> for merge-back</span>
+        </footer>
       </div>
     </main>
+
+    <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

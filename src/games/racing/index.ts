@@ -389,7 +389,7 @@ export const canDashMiniGame: MiniGameDefinition = {
       driveState.boostTimer = 0;
       driveState.hopHeight = 0;
       coastRemaining = driveState.speed > 0 ? COAST_SECONDS : 0;
-      view.showFinished({ totalSeconds: total, bestSeconds: bestRaceTime, score, fish: collectedCoins }, coastRemaining > 0);
+      view.showFinished({ totalSeconds: total, bestSeconds: bestRaceTime, score, fish: collectedCoins });
 
       emit({
         type: "game-over",
@@ -493,7 +493,7 @@ export const canDashMiniGame: MiniGameDefinition = {
     view.showLoading(bestRaceTime);
 
     const perfOverlay =
-      import.meta.env.DEV && new URLSearchParams(window.location.search).get("perf") === "1"
+      new URLSearchParams(window.location.search).get("perf") === "1"
         ? (() => {
             const element = document.createElement("div");
             element.setAttribute("data-cd-perf", "");
@@ -532,7 +532,7 @@ export const canDashMiniGame: MiniGameDefinition = {
       applyCoinPickupBoost(driveState);
       view.setCoins(collectedCoins, COIN_GOAL);
       audio.playPickup();
-      view.showToast(`魚仔 +${picked * FISH_POINTS} 分`);
+      view.showToast(`零食＋${picked}`, "pickup");
     };
 
     const removeUpdate = engine.add((frameTime) => {
@@ -739,7 +739,6 @@ export const canDashMiniGame: MiniGameDefinition = {
         driveState.yaw += Math.atan2(Math.sin(turn), Math.cos(turn)) * (1 - Math.exp(-6 * dt));
         driveState.speed = nextSpeed;
         coastRemaining -= dt;
-        if (coastRemaining === 0) view.revealResults();
       }
 
       audio.sync(audioState(isDrifting));
@@ -763,7 +762,7 @@ export const canDashMiniGame: MiniGameDefinition = {
       view.tickToast(delta);
     });
 
-    if (import.meta.env.DEV) diagnosticsHost().__canDashDebug = {
+    diagnosticsHost().__canDashDebug = {
       state: () => ({
         phase,
         trackReady: raceScene.trackReady,
@@ -871,7 +870,7 @@ export const canDashMiniGame: MiniGameDefinition = {
         } finally {
           engine.setPresenter(undefined);
           engine.renderer.toneMappingExposure = previousExposure;
-          if (import.meta.env.DEV) diagnosticsHost().__canDashDebug = undefined;
+          diagnosticsHost().__canDashDebug = undefined;
           perfOverlay?.remove();
           audio.dispose();
           view.dispose();

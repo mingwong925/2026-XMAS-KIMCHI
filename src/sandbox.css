@@ -120,10 +120,22 @@ body {
   background: rgba(255, 255, 255, 0.2);
 }
 
-/* Keep narrow / mobile viewports 100% pure for authentic phone QA. */
 @media (max-width: 639px), (max-height: 460px) {
   .sb-bar {
-    display: none !important;
+    top: max(2px, env(safe-area-inset-top));
+    max-width: 98vw;
+    overflow-x: auto;
+    padding: 2px;
+    gap: 1px;
+    font-size: 11px;
+  }
+
+  .sb-bar-btn {
+    padding: 4px 6px;
+  }
+
+  body:has(.sb-bar:not([hidden])) #minigame-overlay {
+    top: calc(max(2px, env(safe-area-inset-top)) + 32px);
   }
 }
 

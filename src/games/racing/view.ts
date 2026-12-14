@@ -516,8 +516,11 @@ export class CanDashView {
     this.wrongWayButton.hidden = !visible;
   }
 
-  showToast(message: string): void {
-    this.toastEl.textContent = message;
+  showToast(message: string, kind: "notice" | "pickup" = "notice"): void {
+    const text = document.createElement("span");
+    text.textContent = message;
+    text.dataset.kind = kind;
+    this.toastEl.replaceChildren(text);
     this.toastEl.classList.add("visible");
     this.toastTimer = 1.1;
   }
@@ -601,7 +604,7 @@ export class CanDashView {
     this.overlayEl.classList.remove("hidden");
   }
 
-  showFinished(summary: FinishSummary, coasting: boolean): void {
+  showFinished(summary: FinishSummary): void {
     this.setPhase("finished");
     this.setDriftMeter(false, 0, 0);
     this.setWrongWay(false);
@@ -617,16 +620,10 @@ export class CanDashView {
     this.submitStatus.hidden = false;
     this.submitStatus.textContent = "正在傳送分數…";
     this.submitStatus.dataset.tone = "pending";
-    this.overlayEl.classList.toggle("hidden", coasting);
     this.toastTimer = 0;
-    this.toastEl.textContent = `${summary.score} 分`;
-    this.toastEl.classList.toggle("visible", coasting);
-    this.statusLine.textContent = "完成一圈！";
-  }
-
-  revealResults(): void {
     this.toastEl.classList.remove("visible");
     this.overlayEl.classList.remove("hidden");
+    this.statusLine.textContent = "完成一圈！";
   }
 
   setSubmissionResult(text: string, tone: "ok" | "error"): void {
