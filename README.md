@@ -2,7 +2,7 @@
 
 [Play on Vercel](https://2026-xmas-kimchi.vercel.app/)
 
-- **Can Dash** (`/?game=can-dash`): finish one forward lap. Score is
+- **Can Dash · 喵速飛車** (`/?game=can-dash`): finish one forward lap. Score is
   `round(60000 / seconds) + 100 × fish`. The full results panel appears at the
   finish line while the kart coasts for two seconds in the dimmed background.
   Use WASD or arrow keys, Space to drift.

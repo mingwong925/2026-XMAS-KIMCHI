@@ -97,7 +97,7 @@ function formatMeta(meta: ScoreMeta | undefined): string {
 }
 
 function gameLabel(id: MiniGameId): string {
-  return id === "can-dash" ? "Can Dash (零食大衝刺)" : "Pet Kimchi (摸摸 KIMCHI)";
+  return id === "can-dash" ? "Can Dash (喵速飛車)" : "Pet Kimchi (摸摸 KIMCHI)";
 }
 
 /**
