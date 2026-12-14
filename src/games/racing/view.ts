@@ -671,7 +671,7 @@ export class CanDashView {
     this.dialogTitle.replaceChildren();
     this.dialogTitle.append("KIMCHI 肚餓喇！", document.createElement("br"));
     const em = document.createElement("em");
-    em.textContent = "一圈定勝負！";
+    em.textContent = "幫佢收集零食";
     this.dialogTitle.append(em);
   }
 }
