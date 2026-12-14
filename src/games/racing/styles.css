@@ -85,11 +85,11 @@ body[data-minigame="can-dash"] #viewport {
 }
 
 .cd-music-btn {
-  --cd-button-art: url("/games/can-dash/buttons/music-on.svg");
+  --cd-button-art: url("/games/can-dash/buttons/sound-on.svg");
 }
 
 .cd-music-btn[aria-pressed="false"] {
-  --cd-button-art: url("/games/can-dash/buttons/music-off.svg");
+  --cd-button-art: url("/games/can-dash/buttons/sound-off.svg");
 }
 
 .cd-root [data-cd-key="ArrowUp"] {
